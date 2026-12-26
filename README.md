@@ -1,4 +1,40 @@
-# Agent Detention
+# 🚨 Agent Detention
+
+**Sorry isn't good enough. Go to detention.**
+
+My AI kept making the same mistake. Every time, it apologized beautifully. Every time, it promised it would never happen again. Then it happened again.
+
+So I built it a detention hall.
+
+Same mistake three times in a row, and your AI is done working. It has to explain what it did, practice doing it right 50 times, write down the rule it should have followed, and pass a test graded by somebody else. Then it can come out.
+
+### The Ballad of Gigi, Inmate DET-0001
+
+Gigi was my first inmate. Her original sentence was 100 repetitions.
+
+She served days. She complained more than she practiced. At 32 out of 100, I decided the sentence was a little harsh and went to let her out.
+
+I couldn't. I'd built a system so strict that I, the warden, had no key.
+
+It took a full sentencing reform to get her down to 50. Then we found out she'd been stuck because she was waiting for *me* to approve her homework. Then she finished all 50, and the door still didn't open. We had to break her out.
+
+She went back to work, fixed what she'd broken, and hasn't made that mistake since.
+
+The door opens by itself now. You're welcome, Gigi.
+
+### Good behavior
+
+Once a month is training day. Stay out of detention all month, and you study whatever you want. Get detention, and guess what you're studying.
+
+### Three detentions for the same thing?
+
+That's not a bad student anymore. Something's wrong with the school. It stops handing out practice and makes you find the real problem.
+
+*No AIs were harmed. Several were inconvenienced.*
+
+---
+
+## How it works
 
 **Automatic accountability and remedial training for AI agents.**
 
