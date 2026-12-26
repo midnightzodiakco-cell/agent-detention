@@ -7,9 +7,28 @@
   "enforcement": {
     "ordinary_work_during_detention": "deny",
     "release_requires_investigation_and_competency_pass": true,
-    "investigation_required_fields": ["assignment", "failed_response", "accurate_response", "exact_failure", "how_failed", "why_failed", "causes", "prevention", "behavior_classification"],
+    "investigation_required_fields": [
+      "assignment",
+      "failed_response",
+      "accurate_response",
+      "exact_failure",
+      "how_failed",
+      "why_failed",
+      "causes",
+      "prevention",
+      "behavior_classification"
+    ],
     "failure_scope": "capacity_and_requirement",
-    "external_or_ambiguous_failures_count": false
+    "external_or_ambiguous_failures_count": false,
+    "release": "automatic",
+    "release_requires": [
+      "investigation",
+      "practice",
+      "lesson",
+      "proof"
+    ],
+    "repeat_detention": "flag",
+    "third_detention": "escalate"
   },
   "training": {
     "practice_quota": 50,
@@ -17,7 +36,11 @@
     "failed_practice_resets_count": true,
     "monthly_period_format": "YYYY-MM",
     "no_detention": "agent_choice",
-    "detention": "assigned_from_failure_history"
+    "detention": "assigned_from_failure_history",
+    "proof_quota": 5,
+    "proof_checker": "not_the_agent",
+    "lessons_read_before_work": true,
+    "training_day_retest": true
   },
   "adapters_required": [
     "hermes-profile",

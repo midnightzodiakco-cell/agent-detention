@@ -2,7 +2,7 @@
 
 **Automatic accountability and remedial training for AI agents.**
 
-Agent Detention is a mechanical reliability state machine for agents that repeatedly fail an established, actionable requirement. It is not a moral judgment or emotional punishment. After three materially identical eligible failures, ordinary work pauses until the agent investigates the failure, reconstructs the correct response, completes 50 consecutive successful practice repetitions by default, and passes the release gate.
+Agent Detention is a mechanical reliability state machine for agents that repeatedly fail an established, actionable requirement. It is not a moral judgment or emotional punishment. After three materially identical eligible failures, ordinary work pauses until the agent investigates the failure, reconstructs the correct response, completes 50 consecutive practice repetitions, saves the rule that prevents the mistake, and passes five new examples checked by someone else.
 
 ## What it records
 
@@ -23,12 +23,20 @@ NORMAL
   → materially identical eligible failure 3
   → DETENTION
   → investigation
-  → 50 consecutive successful practice units
-  → competency-gated release
+  → 50 consecutive practice passes, each on a different example
+  → lesson saved (the mistake and the rule that prevents it)
+  → 5 unseen examples, checked by someone other than the agent
+  → automatic release
   → NORMAL
 ```
 
-Counters are scoped to `(capacity, requirement)`. Ambiguous requirements, changed direction, external outages, insufficient information, and unrelated technical failures do not count.
+Counters are scoped to `(capacity, requirement)`. Ambiguous requirements, changed direction, external outages, insufficient information, and unrelated technical failures do not count and do not erase strikes.
+
+Saved rules are returned by `status`, so the agent reads them before every later job. A second detention for the same requirement is flagged and needs a different rule. A third is escalated for a deep diagnosis instead of more practice.
+
+## Training day
+
+Once a month, an agent with no detentions chooses its own subject. An agent that was detained works on that subject, and its saved rule is retested. A rule that fails is marked for rewriting.
 
 ## Repository contents
 
@@ -57,7 +65,11 @@ python3 scripts/detention_protocol.py status AGENT
 python3 scripts/detention_protocol.py failure AGENT CAPACITY REQUIREMENT EXPECTED OBSERVED
 python3 scripts/detention_protocol.py investigate AGENT DET-0001 ASSIGNMENT FAILED_RESPONSE ACCURATE_RESPONSE EXACT_FAILURE HOW_FAILED WHY_FAILED CAUSES PREVENTION BEHAVIOR_CLASSIFICATION
 python3 scripts/detention_protocol.py practice AGENT DET-0001 PASS --evidence EVIDENCE
-python3 scripts/detention_protocol.py release AGENT DET-0001
+python3 scripts/detention_protocol.py lesson AGENT DET-0001 MISTAKE RULE
+python3 scripts/detention_protocol.py prove AGENT DET-0001 PASS --case NEW_EXAMPLE --checked-by CHECKER
+python3 scripts/detention_protocol.py resolve AGENT DET-0003 DIAGNOSIS FIX --approved-by PERSON
+python3 scripts/detention_protocol.py monthly AGENT YYYY-MM --choice SUBJECT
+python3 scripts/detention_protocol.py retest AGENT LES-0001 PASS --case NEW_EXAMPLE --checked-by CHECKER
 ```
 
 ## Enforcement boundary
